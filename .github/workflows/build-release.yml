@@ -1,0 +1,112 @@
+name: Build signed release APK (Arabic)
+
+# Builds the release APK from app/build.gradle.kts (R8 shrink + obfuscate as the
+# upstream app defines it), signs it with the app's release keystore and publishes
+# it on the v1.0.15-ar-release tag.
+#
+# Signing material lives in repository secrets, never in the tree:
+#   KEYSTORE_BASE64    base64 of the PKCS12 keystore (alias "acutis")
+#   KEYSTORE_PASSWORD  keystore password
+#   KEY_ALIAS          acutis
+#   KEY_PASSWORD       key password
+# app/build.gradle.kts already reads KEYSTORE_FILE / KEYSTORE_PASSWORD / KEY_ALIAS /
+# KEY_PASSWORD from the environment, so nothing in Gradle needs to change.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - '.github/workflows/build-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: v1.0.15-ar-release
+  ASSET_NAME: acutis-firewall-1.0.15-ar-release.apk
+
+jobs:
+  release:
+    name: Signed release APK
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_FILE: ${{ github.workspace }}/keystore.jks
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: gradle
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Check signing secrets are present
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Missing repository secret $v"
+              exit 1
+            fi
+          done
+
+      - name: Decode release keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          keytool -list -keystore "$KEYSTORE_FILE" -storepass "$KEYSTORE_PASSWORD" | grep -F "$KEY_ALIAS"
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Verify signature, size and Arabic resources
+        run: |
+          set -e
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
+          echo "APK: $APK"
+          ls -l "$APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK" | tee apk-sha256.txt
+          echo "--- locale configs in resources.arsc:"
+          "$BT/aapt2" dump configurations "$APK" | sort -u | tr '\n' ' '
+          echo
+          echo "--- Arabic string present in the string pool (count):"
+          "$BT/aapt2" dump strings "$APK" | grep -c 'الجدار شغال'
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 30
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
+          cp "$APK" "$RUNNER_TEMP/$ASSET_NAME"
+          SHA=$(cut -d' ' -f1 apk-sha256.txt)
+          NOTES=$(printf 'Signed release build (R8 minified) of Acutis Firewall with the Arabic (values-ar) translations.\n\n- Signing key: release keystore, alias acutis. The same key is used for every build, so later builds install over this one as an update.\n- sha256: %s\n- Built by workflow run %s' "$SHA" "$GITHUB_RUN_NUMBER")
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/$ASSET_NAME" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP/$ASSET_NAME" \
+              --repo "$GITHUB_REPOSITORY" --target main \
+              --title "Acutis Firewall - Arabic (signed release)" \
+              --notes "$NOTES"
+          fi
