@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Acutis Firewall</string>
+    <string name="vpn_notification_title">الجدار شغال</string>
+    <string name="vpn_notification_text">بيحمي جهازك من المحتوى الضار</string>
+    <string name="vpn_channel_name">حالة الجدار</string>
+    <string name="vpn_channel_description">بيظهر لما الجدار يبقى شغال</string>
+
+    <!-- VPN conflict -->
+    <string name="vpn_conflict_title">فيه VPN تاني شغال</string>
+    <string name="vpn_conflict_message">فيه تطبيق VPN تاني واخد الاتصال، فالجدار مش قادر يفلتر. اقفل الـ VPN التاني وشغّل الجدار تاني.</string>
+    <string name="enable_firewall">شغّل الجدار</string>
+    <string name="disable_firewall">اقفل الجدار</string>
+    <string name="firewall_enabled">الجدار شغال</string>
+    <string name="firewall_disabled">الجدار مقفول</string>
+    <string name="blocked_sites">المواقع المحجوبة</string>
+    <string name="time_rules">قواعد الوقت</string>
+    <string name="settings">الإعدادات</string>
+    <string name="add_site">أضف موقع</string>
+    <string name="remove_site">امسح موقع</string>
+    <string name="enter_domain">اكتب اسم الموقع</string>
+    <string name="pin_required">الكود مطلوب</string>
+    <string name="enter_pin">اكتب الكود</string>
+    <string name="set_pin">حط كود</string>
+    <string name="confirm_pin">أكد الكود</string>
+    <string name="pin_mismatch">الكودين مش زي بعض</string>
+    <string name="incorrect_pin">الكود غلط</string>
+    <string name="forgot_pin">نسيت الكود؟</string>
+    <string name="forgot_pin_url" translatable="false">https://acutis.castillo.sh/forgot-pin</string>
+    <string name="pin_set_success">الكود اتحفظ</string>
+    <string name="enable_pin">شغّل حماية الكود</string>
+    <string name="change_pin">غيّر الكود</string>
+    <string name="adult_content">محتوى للبالغين</string>
+    <string name="malware">برمجيات خبيثة وتصيّد</string>
+    <string name="gambling">مقامرة</string>
+    <string name="social_media">سوشيال ميديا</string>
+    <string name="custom_blocklist">قائمة حجب خاصة</string>
+    <string name="default_blocklists">قوائم الحجب الافتراضية</string>
+    <string name="sites_blocked_count">%d موقع محجوب</string>
+    <string name="add_time_rule">أضف قاعدة وقت</string>
+    <string name="daily_limit">حد يومي</string>
+    <string name="schedule">جدول</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="home">الرئيسية</string>
+
+    <!-- Uninstall protection -->
+    <string name="device_admin_label">حماية Acutis Firewall من الإزالة</string>
+    <string name="device_admin_description">بيمنع إزالة Acutis Firewall وهو شغال. لو قفلته من إعدادات أندرويد، هيطلع تنبيه جوه التطبيق. التطبيق مش بيستخدم أي صلاحية تانية من صلاحيات إدارة الجهاز.</string>
+    <string name="uninstall_protection">حماية من الإزالة</string>
+    <string name="uninstall_protection_summary">امنع إزالة التطبيق</string>
+    <string name="uninstall_protection_explanation">Acutis Firewall محتاج صلاحية إدارة الجهاز عشان أندرويد يمنع إزالته. عشان تشيله، اقفله من جوه التطبيق بالكود. مش هيقفل شاشتك، ولا هيغيّر كلمة السر، ولا هيمسح أي بيانات.</string>
+    <string name="uninstall_protection_needs_pin_title">حط كود الأول</string>
+    <string name="uninstall_protection_needs_pin_message">حماية الإزالة بتتفتح بكود ولي الأمر. حط كود قبل ما تشغّلها.</string>
+    <string name="uninstall_protection_disable_warning">لو شلتها، هيبقى ممكن تمسح Acutis Firewall، وولي الأمر هيوصله تنبيه. عشان تشيلها صح، افتح التطبيق واكتب كود ولي الأمر في الإعدادات.</string>
+    <string name="uninstall_protection_gate_title">اسأل ولي الأمر</string>
+    <string name="uninstall_protection_gate_message">اكتب كود ولي الأمر عشان تشيل حماية الإزالة.</string>
+    <string name="uninstall_protection_removed_title">حماية الإزالة اتشالت</string>
+    <string name="uninstall_protection_removed_message">حد قفل صلاحية إدارة الجهاز لـ Acutis Firewall، فبقى ممكن تمسح التطبيق. شغّل الحماية تاني عشان تفضل في مكانها.</string>
+    <string name="uninstall_protection_turn_back_on">شغّلها تاني</string>
+    <string name="uninstall_protection_unavailable">الجهاز ده مش بيدعم حماية الإزالة.</string>
+    <string name="uninstall_protection_disable_failed">مقدرتش أقفل حماية الإزالة. شيلها من الإعدادات &gt; الأمان &gt; تطبيقات إدارة الجهاز.</string>
+    <string name="incorrect_pin_attempts_left">الكود غلط \u2013 فاضل %1$d محاولات</string>
+    <string name="dismiss">تمام</string>
+    <string name="pin_required_to_change">محتاج الكود عشان تغيّر ده</string>
+
+    <!-- Donation -->
+    <string name="support_title">ادعم المشروع</string>
+    <string name="support_description">Acutis Firewall مجاني، من غير إعلانات ولا تتبع. لو ساعد أسرتك، تقدر تدعم التطوير بالبيتكوين.</string>
+    <string name="bitcoin_address" translatable="false">bc1q408lpl7etcfwdvuxh84wvcwc6gvzwdktu2quce</string>
+    <string name="copy_address">انسخ العنوان</string>
+    <string name="address_copied">العنوان اتنسخ</string>
+    <string name="open_in_wallet">افتح المحفظة</string>
+    <string name="no_bitcoin_wallet">مفيش تطبيق محفظة بيتكوين متسطّب. العنوان اتنسخ بدلًا منها.</string>
+    <string name="donation_instructions">تعليمات التبرع</string>
+    <string name="donate_url" translatable="false">https://acutis.castillo.sh/donate</string>
+
+    <!-- DNS server -->
+    <string name="network">الشبكة</string>
+    <string name="dns_server">سيرفر DNS</string>
+    <string name="dns_server_automatic">تلقائي (حسب الشبكة)</string>
+    <string name="dns_server_dialog_title">سيرفر DNS مخصص</string>
+    <string name="dns_server_hint">IPv4 أو IPv6. سيبه فاضي عشان تستخدم التلقائي.</string>
+    <string name="dns_server_invalid">اكتب عنوان IPv4 أو IPv6 صحيح</string>
+
+    <!-- Apps kept out of the VPN -->
+    <string name="excluded_apps">تطبيقات مستثناة</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">تطبيق واحد بيعدّي برّه الـ VPN</item>
+        <item quantity="two">تطبيقين بيعدّوا برّه الـ VPN</item>
+        <item quantity="few">%1$d تطبيقات بتعدّي برّه الـ VPN</item>
+        <item quantity="many">%1$d تطبيق بيعدّوا برّه الـ VPN</item>
+        <item quantity="other">%1$d تطبيق بيعدّوا برّه الـ VPN</item>
+    </plurals>
+    <string name="excluded_apps_warning">التطبيقات المستثناة بتتصل برّه الـ VPN، فبحثها عن المواقع مش بيتم فلترته وقواعد الوقت مش بتتطبق عليها. استثني بس التطبيقات اللي بتقف لما الجدار يشتغل، زي Android Auto اللاسلكي. ومتستثنيش أي متصفح أبدًا.</string>
+    <string name="excluded_apps_always">مستثناة دايمًا</string>
+    <string name="excluded_apps_add">أضف تطبيق</string>
+    <string name="excluded_apps_add_item">أضف</string>
+    <string name="excluded_apps_remove_item">امسح</string>
+
+    <!-- What the filter can and cannot reach -->
+    <string name="filtering_limits_title">الفلتر بيغطي إيه</string>
+    <string name="filtering_limits_body">Acutis بيفلتر بحث المواقع اللي بيروح لسيرفر التليفون وللسيرفرات العامة المعروفة. أي تطبيق بيستخدم سيرفر مشفّر خاص بيه (DNS over HTTPS أو TLS) أو بيتصل بعنوان IP مباشر مش بيتم فلترته. اقفل Private DNS في أندرويد و Secure DNS في كروم عشان المتصفحات تفضل مغطاة.</string>
+</resources>
