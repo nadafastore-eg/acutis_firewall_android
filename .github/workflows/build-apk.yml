@@ -35,6 +35,16 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
+      - name: Publish release with APK asset
+        run: |
+          gh release create v1.0.15-ar app/build/outputs/apk/debug/app-debug.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target main \
+            --title "Acutis Firewall - Arabic" \
+            --notes "Debug build of Acutis Firewall with Arabic (values-ar) translations."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Publish APK to build-output branch
         run: |
           set -e
@@ -43,7 +53,6 @@ jobs:
           cd /tmp/apk
           rm -f part-*
           split -b 90m -d app-debug.apk part-
-          ls -l
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
