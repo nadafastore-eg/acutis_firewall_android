@@ -41,11 +41,14 @@ jobs:
           mkdir -p /tmp/apk
           cp app/build/outputs/apk/debug/app-debug.apk /tmp/apk/app-debug.apk
           cd /tmp/apk
+          rm -f part-*
+          split -b 90m -d app-debug.apk part-
+          ls -l
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -b build-output
-          git add app-debug.apk
+          git add part-*
           git commit -q -m "Debug APK from run ${GITHUB_RUN_NUMBER}"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" build-output
         env:
